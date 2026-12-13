@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>apply.pk questionnaire</title>
+<meta name="description" content="Tell apply.pk how applying to Pakistani universities went for you. Ten short questions, in English or Urdu.">
+<meta name="theme-color" content="#0B4F33">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="apply.pk">
+<meta property="og:title" content="apply.pk questionnaire">
+<meta property="og:description" content="Tell apply.pk how applying to Pakistani universities went for you. Ten short questions, in English or Urdu.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230B4F33'/%3E%3Cpath d='M9 22.5V12h3v1.4c.8-1.1 2-1.7 3.5-1.7 2.9 0 4.9 2.3 4.9 5.4s-2 5.4-4.9 5.4c-1.5 0-2.7-.6-3.5-1.6v5.6H9z M15 19.8c1.5 0 2.5-1.2 2.5-2.7s-1-2.7-2.5-2.7-2.5 1.2-2.5 2.7 1 2.7 2.5 2.7z' fill='%23fff'/%3E%3Crect x='21.5' y='19.5' width='3' height='3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#0B4F33; --green-dark:#073823; --green-tint:#E9F1EC;
+  --ink:#16201B; --muted:#4A5751; --line:#C5CDC8; --surface:#F4F6F5;
+  --focus:#F2B705; --error:#B42318; --error-tint:#FBEAE8;
+  --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem; --s5:1.5rem; --s6:2rem; --s7:3rem;
+  --radius:4px;
+  --font-latin:"Public Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-urdu:"Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--font-latin);font-size:1.0625rem;line-height:1.55}
+@media (min-width:48em){body{font-size:1.125rem}}
+html[lang="ur"] body{font-family:var(--font-urdu);line-height:2.15}
+.latin{font-family:var(--font-latin)!important;line-height:1.55}
+a{color:var(--green);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+h1,h2{margin:0;font-weight:700;line-height:1.25;letter-spacing:0;text-wrap:balance}
+html[lang="ur"] h1,html[lang="ur"] h2{line-height:2}
+p{margin:0 0 var(--s4)}
+button,input,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:42rem;margin:0 auto;padding-inline:1.25rem}
+@media (min-width:48em){.wrap{padding-inline:2rem}}
+
+.site-header{border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:3.75rem;padding-block:var(--s2);max-width:70rem}
+.mark{font-weight:700;font-size:1.25rem;letter-spacing:-.01em;color:var(--ink);margin:0}
+.lang{font-size:1rem;font-weight:600;background:none;border:1px solid var(--line);border-radius:var(--radius);padding:.2rem .7rem;color:var(--ink);cursor:pointer}
+.lang:hover{border-color:var(--ink)}
+.lang[lang="ur"]{font-family:var(--font-urdu);line-height:1.9;padding-block:0}
+.lang[lang="en"]{font-family:var(--font-latin)}
+
+main{padding-block:clamp(2rem,6vw,4rem) var(--s7)}
+
+/* language choice */
+.choose h1{font-size:clamp(1.75rem,5vw,2.25rem);margin-bottom:var(--s2)}
+.choose .ur-line{font-family:var(--font-urdu);font-size:1.25rem;line-height:2.2;margin:0 0 var(--s5);color:var(--muted)}
+.choose .intro{color:var(--muted);max-width:36rem}
+.choices{display:grid;gap:var(--s3);margin-top:var(--s5)}
+@media (min-width:36em){.choices{grid-template-columns:1fr 1fr}}
+.choice{display:block;width:100%;text-align:start;background:#fff;border:2px solid var(--ink);border-radius:var(--radius);padding:var(--s4) var(--s5);cursor:pointer;font-weight:700;font-size:1.25rem}
+.choice:hover{background:var(--green-tint)}
+.choice small{display:block;font-weight:400;font-size:.9375rem;color:var(--muted)}
+.choice[lang="ur"]{font-family:var(--font-urdu);line-height:2;text-align:right}
+.choice[lang="ur"] small{font-family:var(--font-urdu)}
+
+/* question screens */
+.count{font-size:.9375rem;color:var(--muted);margin:0 0 var(--s2)}
+.bar{height:4px;background:var(--surface);border-radius:2px;margin-bottom:var(--s6);overflow:hidden}
+.bar span{display:block;height:100%;background:var(--green);width:0}
+.q h2{font-size:clamp(1.375rem,3.6vw,1.75rem);margin-bottom:var(--s2)}
+.hint{font-size:.9375rem;color:var(--muted);margin:0 0 var(--s4)}
+.hint:empty{display:none}
+.answer{margin-top:var(--s4)}
+.text-input,.text-area{width:100%;border:2px solid var(--ink);border-radius:var(--radius);background:#fff;padding:.55rem .7rem;font-size:1.0625rem;line-height:1.4}
+.text-area{min-height:9rem;resize:vertical}
+html[lang="ur"] .text-input,html[lang="ur"] .text-area{line-height:2}
+.text-input:focus-visible,.text-area:focus-visible{outline:3px solid var(--focus);outline-offset:0;box-shadow:inset 0 0 0 2px var(--ink)}
+[aria-invalid="true"]{border-color:var(--error)!important}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0}
+.options{display:grid;gap:var(--s2)}
+.opt{display:grid;grid-template-columns:auto 1fr;gap:var(--s3);align-items:start;border:1px solid var(--line);border-radius:var(--radius);padding:var(--s3) var(--s4);cursor:pointer}
+.opt:hover{border-color:var(--ink)}
+.opt:has(input:checked){border-color:var(--green);background:var(--green-tint)}
+.opt input{width:1.25rem;height:1.25rem;margin:.2rem 0 0;accent-color:var(--green)}
+html[lang="ur"] .opt input{margin-top:.65rem}
+.other-text{margin-top:var(--s2)}
+.field-error{color:var(--error);font-size:.9375rem;font-weight:600;margin:var(--s3) 0 0}
+.field-error:empty{display:none}
+
+.nav-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s4);margin-top:var(--s6)}
+.button{display:inline-block;font-weight:700;font-size:1.125rem;line-height:1.2;background:var(--green);color:#fff;border:0;border-radius:var(--radius);padding:.85rem 1.8rem;box-shadow:0 2px 0 var(--green-dark);cursor:pointer;text-decoration:none;text-align:center}
+.button:hover{background:var(--green-dark)}
+.button:active{transform:translateY(2px);box-shadow:none}
+.button:focus-visible{outline:3px solid var(--focus);outline-offset:0;background:var(--focus);color:var(--ink);box-shadow:0 2px 0 var(--ink)}
+.button[disabled]{opacity:.6;cursor:progress}
+html[lang="ur"] .button{line-height:1.9;padding-block:.45rem .75rem}
+.link-button{background:none;border:0;padding:0;color:var(--green);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;cursor:pointer;font-size:1rem}
+.link-button:hover{color:var(--green-dark);text-decoration-thickness:2px}
+.nav-row .button{margin-inline-start:auto}
+
+.form-error{background:var(--error-tint);border-inline-start:4px solid var(--error);padding:var(--s3) var(--s4);font-size:1rem;margin:var(--s5) 0 0}
+.form-error:empty{display:none}
+.done h1{font-size:clamp(1.75rem,5vw,2.25rem);margin-bottom:var(--s4)}
+.site-footer{border-top:1px solid var(--line);font-size:.875rem;color:var(--muted);padding-block:var(--s4)}
+.site-footer p{margin:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <p class="mark latin">apply.pk</p>
+    <button class="lang" id="lang" type="button" lang="ur" hidden>اردو</button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="wrap">
+
+    <!-- 1. language -->
+    <section class="choose" id="screenLang" aria-labelledby="langTitle">
+      <h1 id="langTitle">Choose your language</h1>
+      <p class="ur-line" lang="ur" dir="rtl">اپنی زبان چُنیں</p>
+      <p class="intro">Ten short questions about how applying to university went for you. It takes about five minutes. You can switch language at any time.</p>
+      <p class="intro ur-line" lang="ur" dir="rtl">یونیورسٹیوں میں اپلائی کرنے کا آپ کا تجربہ کیسا رہا؟ صرف 10 چھوٹے سوال ہیں، تقریباً 5 منٹ لگیں گے۔ زبان آپ کبھی بھی بدل سکتے ہیں۔</p>
+      <div class="choices">
+        <button class="choice latin" type="button" data-pick="en" lang="en">English<small>Continue in English</small></button>
+        <button class="choice" type="button" data-pick="ur" lang="ur" dir="rtl">اردو<small>اردو میں فارم بھریں</small></button>
+      </div>
+    </section>
+
+    <!-- 2. one question at a time -->
+    <section class="q" id="screenQ" hidden>
+      <form id="qForm" novalidate>
+        <p class="count" id="count" aria-live="polite"></p>
+        <div class="bar" aria-hidden="true"><span id="barFill"></span></div>
+        <div id="qBody"></div>
+        <p class="form-error" id="sendError" role="alert"></p>
+        <div class="nav-row">
+          <button class="link-button" type="button" id="back"></button>
+          <button class="button" type="submit" id="next"></button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 3. thank you -->
+    <section class="done" id="screenDone" hidden aria-labelledby="doneTitle">
+      <h1 id="doneTitle" tabindex="-1"></h1>
+      <p id="doneText"></p>
+      <button class="link-button" type="button" id="again"></button>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><p id="footNote">Answers are collected by the apply.pk team through Google Forms and used only to improve university applications in Pakistan.</p></div>
+</footer>
+
+<script>
+(function(){
+  /* Answers go straight into the apply.pk Google Form, so they appear in its Responses tab. */
+  var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScCPkfdKHPhurc7sbyKBcgkvnvyKpV3KfmDUdVpWsBr6nzOqw/formResponse";
+  var DRAFT_KEY = "applypk_questionnaire_v2";
+
+  /* value = the exact option text in the Google Form (always English, so responses stay consistent). */
+  var Q = [
+    { id:"name", entry:"entry.128561377", type:"text", required:true, auto:"name",
+      en:"Name or email", ur:"آپ کا نام یا ای میل",
+      hintEn:"So we can get back to you if you'd like us to.", hintUr:"تاکہ ضرورت پڑنے پر ہم آپ سے رابطہ کر سکیں۔" },
+    { id:"uni", entry:"entry.625366939", type:"text", required:true,
+      en:"Which university and programme are you at, applying to, or graduated from?",
+      ur:"آپ کس یونیورسٹی اور پروگرام میں ہیں؟ یا جہاں اپلائی کر رہے ہیں، یا جہاں سے گریجویشن کی؟",
+      hintEn:"For example: University of the Punjab, BS Economics.", hintUr:"جیسے: پنجاب یونیورسٹی، BS اکنامکس" },
+    { id:"count", entry:"entry.1696027434", type:"text", required:true,
+      en:"How many universities did you apply to, and how many did you want to apply to?",
+      ur:"آپ نے کتنی یونیورسٹیوں میں اپلائی کیا، اور اصل میں کتنی میں کرنا چاہتے تھے؟",
+      hintEn:"For example: applied to 3, wanted to apply to 6.", hintUr:"جیسے: 3 میں اپلائی کیا، 6 میں کرنا تھا" },
+    { id:"stop", entry:"entry.1128994498", type:"check", required:true, other:true,
+      en:"What stopped you from applying to more universities?",
+      ur:"آپ مزید یونیورسٹیوں میں اپلائی کیوں نہیں کر سکے؟",
+      hintEn:"Choose all that apply.", hintUr:"جتنی بھی وجوہات ہیں، سب پر نشان لگائیں۔",
+      options:[
+        { value:"Too many forms", ur:"بہت سارے فارم بھرنے پڑتے تھے" },
+        { value:"Application fees", ur:"ایپلیکیشن فیس" },
+        { value:"Missed/didn't know deadlines", ur:"ڈیڈ لائن نکل گئی یا پتا ہی نہیں چلا" },
+        { value:"Didn't know where to apply to/how to apply", ur:"سمجھ نہیں آیا کہاں اور کیسے اپلائی کرنا ہے" },
+        { value:"Transport issues", ur:"آنے جانے کا مسئلہ" },
+        { value:"Payment issues (couldn't pay digitally)", ur:"آن لائن پیمنٹ نہیں ہو سکی" },
+        { value:"__other_option__", en:"Something else", ur:"کوئی اور وجہ" }
+      ] },
+    { id:"hard", entry:"entry.1068157888", type:"long", required:false,
+      en:"Tell us about the hardest part of applying. What happened?",
+      ur:"اپلائی کرتے ہوئے سب سے مشکل کیا لگا؟ ہمیں بتائیں کیا ہوا تھا۔" },
+    { id:"help", entry:"entry.1800135311", type:"radio", required:true,
+      en:"Did anyone help you apply? Did you pay anyone to help?",
+      ur:"کیا اپلائی کرنے میں کسی نے آپ کی مدد کی؟ کیا آپ نے اس کے پیسے دیے؟",
+      options:[
+        { value:"No (I applied on my own, completely)", en:"No, I applied completely on my own", ur:"نہیں، سب کچھ خود کیا" },
+        { value:"Yes (someone helped me apply, I didn't pay though)", en:"Yes, someone helped me, but I didn't pay them", ur:"ہاں، کسی نے مدد کی، لیکن پیسے نہیں دیے" },
+        { value:"Yes (someone helped me apply and I paid for their help)", en:"Yes, someone helped me and I paid for their help", ur:"ہاں، مدد لی اور اس کے پیسے بھی دیے" }
+      ] },
+    { id:"method", entry:"entry.556433359", type:"radio", required:true,
+      en:"How did you mostly apply?",
+      ur:"آپ نے زیادہ تر کیسے اپلائی کیا؟",
+      options:[
+        { value:"In person", en:"In person", ur:"خود جا کر" },
+        { value:"Online portals (do not click this option if you had to go in person even once)", en:"Online portals", ur:"آن لائن پورٹل کے ذریعے",
+          noteEn:"Don't choose this if you had to go in person even once.", noteUr:"اگر ایک بار بھی خود جانا پڑا تو یہ والا نہ چنیں۔" }
+      ] },
+    { id:"change", entry:"entry.522991834", type:"long", required:false,
+      en:"If you could apply to every university with one profile and one form, what would that change for you?",
+      ur:"اگر ایک ہی پروفائل اور ایک ہی فارم سے ہر یونیورسٹی میں اپلائی ہو سکتا، تو آپ کے لیے کیا فرق پڑتا؟" },
+    { id:"story", entry:"entry.423624574", type:"long", required:false,
+      en:"Would you like to say anything about the current university admissions process in Pakistan?",
+      ur:"پاکستان میں یونیورسٹی ایڈمیشن کے موجودہ طریقے کے بارے میں کچھ کہنا چاہیں گے؟",
+      hintEn:"We may use this as a testimonial if you say yes on the next question.", hintUr:"اگر اگلے سوال میں آپ ہاں کہیں تو ہم آپ کی یہ بات شیئر کر سکتے ہیں۔" },
+    { id:"consent", entry:"entry.914545845", type:"radio", required:true,
+      en:"Can we quote your story, and can we contact you to test apply.pk before launch?",
+      ur:"کیا ہم آپ کی بات آگے شیئر کر سکتے ہیں؟ اور کیا لانچ سے پہلے apply.pk ٹیسٹ کرنے کے لیے آپ سے رابطہ کر سکتے ہیں؟",
+      options:[ { value:"Yes", en:"Yes", ur:"ہاں" }, { value:"No", en:"No", ur:"نہیں" } ] }
+  ];
+
+  var T = {
+    en:{ of:"Question {n} of {t}", optional:"Optional.", next:"Next", back:"Back", send:"Send my answers", sending:"Sending…",
+         required:"Answer this question to continue.", pickOne:"Choose an answer to continue.", pickSome:"Choose at least one answer to continue.", otherNeeded:"Write your reason in the box.",
+         otherPh:"Your reason", sendFail:"Your answers didn't send. Check your internet connection, then try again. Nothing you wrote has been lost.",
+         doneTitle:"Thank you. Your answers have been sent.", doneText:"They go straight to the apply.pk team. If you said we can contact you, we'll be in touch before launch.",
+         again:"Fill it in again for someone else", foot:"Answers are collected by the apply.pk team through Google Forms and used only to improve university applications in Pakistan.",
+         lang:"اردو" },
+    ur:{ of:"سوال {n} / {t}", optional:"اس کا جواب دینا ضروری نہیں۔", next:"Next", back:"Back", send:"جواب بھیجیں", sending:"بھیج رہے ہیں…",
+         required:"آگے جانے کے لیے اس کا جواب دیں۔", pickOne:"آگے جانے کے لیے کوئی ایک جواب چنیں۔", pickSome:"آگے جانے کے لیے کم از کم ایک جواب چنیں۔", otherNeeded:"باکس میں اپنی وجہ لکھیں۔",
+         otherPh:"اپنی وجہ لکھیں", sendFail:"جواب نہیں جا سکے۔ اپنا انٹرنیٹ چیک کر کے دوبارہ کوشش کریں، آپ کے لکھے ہوئے جواب محفوظ ہیں۔",
+         doneTitle:"شکریہ! آپ کے جواب ہمیں مل گئے ہیں۔", doneText:"یہ سیدھے apply.pk کی ٹیم کے پاس جاتے ہیں۔ اگر آپ نے رابطے کی اجازت دی ہے تو لانچ سے پہلے ہم آپ سے رابطہ کریں گے۔",
+         again:"کسی اور کے لیے دوبارہ بھریں", foot:"یہ جواب apply.pk کی ٹیم Google Forms کے ذریعے جمع کرتی ہے، اور انہیں صرف پاکستان میں یونیورسٹی ایڈمیشن کا عمل بہتر بنانے کے لیے استعمال کیا جائے گا۔",
+         lang:"English" }
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var root = document.documentElement;
+  var state = { lang:null, step:0, a:{} };
+
+  function save(){ try { localStorage.setItem(DRAFT_KEY, JSON.stringify(state)); } catch(e){} }
+  function load(){ try { var s = JSON.parse(localStorage.getItem(DRAFT_KEY)); if (s && s.a) state = s; } catch(e){} }
+  function clear(){ try { localStorage.removeItem(DRAFT_KEY); } catch(e){} }
+  function L(){ return state.lang === "ur" ? "ur" : "en"; }
+  function t(k){ return T[L()][k]; }
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+  function setLang(l){
+    state.lang = l;
+    root.lang = l; root.dir = l === "ur" ? "rtl" : "ltr";
+    var b = $("lang"); b.hidden = false; b.textContent = t("lang"); b.setAttribute("lang", l === "ur" ? "en" : "ur");
+    $("footNote").textContent = t("foot");
+    save();
+  }
+
+  function show(id){
+    ["screenLang","screenQ","screenDone"].forEach(function(s){ $(s).hidden = s !== id; });
+  }
+
+  function renderQuestion(focus){
+    var q = Q[state.step], l = L(), n = state.step + 1, total = Q.length, val = state.a[q.id];
+    $("count").textContent = t("of").replace("{n}", n).replace("{t}", total);
+    $("barFill").style.width = (n / total * 100) + "%";
+    var title = q[l], hint = (l === "ur" ? q.hintUr : q.hintEn) || "";
+    if (!q.required) hint = (t("optional") + " " + hint).trim();
+    var h = "";
+    if (q.type === "radio" || q.type === "check") {
+      var multi = q.type === "check";
+      h += '<fieldset aria-describedby="qHint qErr"><legend><h2 id="qTitle">' + esc(title) + '</h2></legend>';
+      h += '<p class="hint" id="qHint">' + esc(hint) + '</p><div class="options answer">';
+      q.options.forEach(function(o, i){
+        var label = l === "ur" ? o.ur : (o.en || o.value), note = l === "ur" ? o.noteUr : o.noteEn;
+        var checked = val && (multi ? (val.vs || []).indexOf(o.value) > -1 : val.v === o.value) ? " checked" : "";
+        h += '<label class="opt"><input type="' + (multi ? "checkbox" : "radio") + '" name="opt" value="' + esc(o.value) + '"' + checked + '><span>' + esc(label) +
+             (note ? '<br><small class="hint">' + esc(note) + '</small>' : '') + '</span></label>';
+      });
+      h += '</div>';
+      if (q.other) {
+        var show = val && (val.v === "__other_option__" || (val.vs || []).indexOf("__other_option__") > -1);
+        h += '<input class="text-input other-text" id="otherText" type="text" dir="auto" placeholder="' + esc(t("otherPh")) +
+             '" aria-label="' + esc(t("otherPh")) + '" value="' + esc(val && val.o || "") + '"' + (show ? "" : " hidden") + '>';
+      }
+      h += '</fieldset>';
+    } else {
+      h += '<h2><label for="ans" id="qTitle">' + esc(title) + '</label></h2><p class="hint" id="qHint">' + esc(hint) + '</p>';
+      if (q.type === "long") h += '<textarea class="text-area answer" id="ans" dir="auto" aria-describedby="qHint qErr">' + esc(val || "") + '</textarea>';
+      else h += '<input class="text-input answer" id="ans" type="text" dir="auto"' + (q.auto ? ' autocomplete="' + q.auto + '"' : ' autocomplete="off"') +
+                ' aria-describedby="qHint qErr" value="' + esc(val || "") + '">';
+    }
+    h += '<p class="field-error" id="qErr" role="alert"></p>';
+    $("qBody").innerHTML = h;
+    $("back").textContent = t("back");
+    $("back").hidden = state.step === 0;
+    $("next").textContent = n === total ? t("send") : t("next");
+    $("next").disabled = false;
+    ["back","next"].forEach(function(id){ $(id).classList.toggle("latin", /^[A-Za-z]/.test($(id).textContent)); });
+    $("sendError").textContent = "";
+
+    if (q.type === "radio" || q.type === "check") {
+      Array.prototype.forEach.call($("qBody").querySelectorAll('input[name="opt"]'), function(r){
+        r.addEventListener("change", function(){
+          var cur = state.a[q.id] || {}, otherOn;
+          if (q.type === "check") {
+            cur.vs = Array.prototype.filter.call($("qBody").querySelectorAll('input[name="opt"]:checked'), function(x){ return true; }).map(function(x){ return x.value; });
+            otherOn = cur.vs.indexOf("__other_option__") > -1;
+          } else { cur.v = r.value; otherOn = r.value === "__other_option__"; }
+          state.a[q.id] = cur;
+          if ($("otherText")) { var was = !$("otherText").hidden; $("otherText").hidden = !otherOn; if (otherOn && !was) $("otherText").focus(); }
+          $("qErr").textContent = ""; save();
+        });
+      });
+      if ($("otherText")) $("otherText").addEventListener("input", function(){ var cur = state.a[q.id] || {}; cur.o = this.value; state.a[q.id] = cur; save(); });
+    } else {
+      $("ans").addEventListener("input", function(){ state.a[q.id] = this.value; this.removeAttribute("aria-invalid"); $("qErr").textContent = ""; save(); });
+    }
+    if (focus) {
+      var f = (q.type === "radio" || q.type === "check") ? ($("qBody").querySelector("input:checked") || $("qBody").querySelector('input[name="opt"]')) : $("ans");
+      if (f) f.focus({ preventScroll:true });
+      window.scrollTo(0, 0);
+    }
+  }
+
+  function valid(){
+    var q = Q[state.step], v = state.a[q.id];
+    if (q.type === "check") {
+      if (!v || !v.vs || !v.vs.length) { if (q.required) { $("qErr").textContent = t("pickSome"); return false; } return true; }
+      if (v.vs.indexOf("__other_option__") > -1 && !(v.o || "").trim()) {
+        $("qErr").textContent = t("otherNeeded"); $("otherText").setAttribute("aria-invalid","true"); $("otherText").focus(); return false;
+      }
+      return true;
+    }
+    if (q.type === "radio") {
+      if (!v || !v.v) { if (q.required) { $("qErr").textContent = t("pickOne"); return false; } return true; }
+      if (v.v === "__other_option__" && !(v.o || "").trim()) {
+        $("qErr").textContent = t("otherNeeded"); $("otherText").setAttribute("aria-invalid","true"); $("otherText").focus(); return false;
+      }
+      return true;
+    }
+    if (q.required && !(v || "").trim()) { $("qErr").textContent = t("required"); $("ans").setAttribute("aria-invalid","true"); $("ans").focus(); return false; }
+    return true;
+  }
+
+  function send(){
+    var body = new URLSearchParams();
+    Q.forEach(function(q){
+      var v = state.a[q.id];
+      if (q.type === "check") {
+        if (!v || !v.vs) return;
+        v.vs.forEach(function(x){ body.append(q.entry, x); });
+        if (v.vs.indexOf("__other_option__") > -1) body.append(q.entry + ".other_option_response", (v.o || "").trim());
+        return;
+      }
+      if (q.type === "radio") {
+        if (!v || !v.v) return;
+        body.append(q.entry, v.v);
+        if (v.v === "__other_option__") body.append(q.entry + ".other_option_response", (v.o || "").trim());
+      } else if (v && v.trim()) body.append(q.entry, v.trim());
+    });
+    $("next").disabled = true; $("next").textContent = t("sending"); $("sendError").textContent = "";
+    fetch(FORM_URL, { method:"POST", mode:"no-cors", body:body })
+      .then(function(){
+        clear();
+        show("screenDone");
+        $("doneTitle").textContent = t("doneTitle"); $("doneText").textContent = t("doneText"); $("again").textContent = t("again");
+        $("doneTitle").focus();
+      })
+      .catch(function(){
+        $("next").disabled = false;
+    ["back","next"].forEach(function(id){ $(id).classList.toggle("latin", /^[A-Za-z]/.test($(id).textContent)); }); $("next").textContent = t("send"); $("sendError").textContent = t("sendFail");
+      });
+  }
+
+  $("qForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    if (!valid()) return;
+    if (state.step < Q.length - 1) { state.step++; save(); renderQuestion(true); }
+    else send();
+  });
+  $("back").addEventListener("click", function(){ if (state.step > 0) { state.step--; save(); renderQuestion(true); } });
+  $("lang").addEventListener("click", function(){
+    setLang(L() === "ur" ? "en" : "ur");
+    if (!$("screenQ").hidden) renderQuestion(false);
+    if (!$("screenDone").hidden) { $("doneTitle").textContent = t("doneTitle"); $("doneText").textContent = t("doneText"); $("again").textContent = t("again"); }
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pick]"), function(b){
+    b.addEventListener("click", function(){ setLang(b.getAttribute("data-pick")); show("screenQ"); renderQuestion(true); });
+  });
+  $("again").addEventListener("click", function(){ var l = state.lang; state = { lang:l, step:0, a:{} }; setLang(l); show("screenQ"); renderQuestion(true); });
+
+  /* Resume an unfinished draft on the same device. */
+  load();
+  if (state.lang) { setLang(state.lang); show("screenQ"); renderQuestion(false); }
+})();
+</script>
+</body>
+</html>
