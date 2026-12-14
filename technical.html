@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>apply.pk technical questionnaire</title>
+<meta name="description" content="A short technical questionnaire for university IT and admissions officers, in English or Urdu.">
+<meta name="theme-color" content="#0B4F33">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="apply.pk">
+<meta property="og:title" content="apply.pk technical questionnaire">
+<meta property="og:description" content="A short technical questionnaire for university IT and admissions officers, in English or Urdu.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230B4F33'/%3E%3Cpath d='M9 22.5V12h3v1.4c.8-1.1 2-1.7 3.5-1.7 2.9 0 4.9 2.3 4.9 5.4s-2 5.4-4.9 5.4c-1.5 0-2.7-.6-3.5-1.6v5.6H9z M15 19.8c1.5 0 2.5-1.2 2.5-2.7s-1-2.7-2.5-2.7-2.5 1.2-2.5 2.7 1 2.7 2.5 2.7z' fill='%23fff'/%3E%3Crect x='21.5' y='19.5' width='3' height='3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#0B4F33; --green-dark:#073823; --green-tint:#E9F1EC;
+  --ink:#16201B; --muted:#4A5751; --line:#C5CDC8; --surface:#F4F6F5;
+  --focus:#F2B705; --error:#B42318; --error-tint:#FBEAE8;
+  --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem; --s5:1.5rem; --s6:2rem; --s7:3rem;
+  --radius:4px;
+  --font-latin:"Public Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-urdu:"Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--font-latin);font-size:1.0625rem;line-height:1.55}
+@media (min-width:48em){body{font-size:1.125rem}}
+html[lang="ur"] body{font-family:var(--font-urdu);line-height:2.15}
+.latin{font-family:var(--font-latin)!important;line-height:1.55}
+a{color:var(--green);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+h1,h2{margin:0;font-weight:700;line-height:1.25;letter-spacing:0;text-wrap:balance}
+html[lang="ur"] h1,html[lang="ur"] h2{line-height:2}
+p{margin:0 0 var(--s4)}
+button,input,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:42rem;margin:0 auto;padding-inline:1.25rem}
+@media (min-width:48em){.wrap{padding-inline:2rem}}
+
+.site-header{border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:3.75rem;padding-block:var(--s2);max-width:70rem}
+.mark{font-weight:700;font-size:1.25rem;letter-spacing:-.01em;color:var(--ink);margin:0}
+.lang{font-size:1rem;font-weight:600;background:none;border:1px solid var(--line);border-radius:var(--radius);padding:.2rem .7rem;color:var(--ink);cursor:pointer}
+.lang:hover{border-color:var(--ink)}
+.lang[lang="ur"]{font-family:var(--font-urdu);line-height:1.9;padding-block:0}
+.lang[lang="en"]{font-family:var(--font-latin)}
+
+main{padding-block:clamp(2rem,6vw,4rem) var(--s7)}
+
+/* language choice */
+.choose h1{font-size:clamp(1.75rem,5vw,2.25rem);margin-bottom:var(--s2)}
+.choose .ur-line{font-family:var(--font-urdu);font-size:1.25rem;line-height:2.2;margin:0 0 var(--s5);color:var(--muted)}
+.choose .intro{color:var(--muted);max-width:36rem}
+.choices{display:grid;gap:var(--s3);margin-top:var(--s5)}
+@media (min-width:36em){.choices{grid-template-columns:1fr 1fr}}
+.choice{display:block;width:100%;text-align:start;background:#fff;border:2px solid var(--ink);border-radius:var(--radius);padding:var(--s4) var(--s5);cursor:pointer;font-weight:700;font-size:1.25rem}
+.choice:hover{background:var(--green-tint)}
+.choice small{display:block;font-weight:400;font-size:.9375rem;color:var(--muted)}
+.choice[lang="ur"]{font-family:var(--font-urdu);line-height:2;text-align:right}
+.choice[lang="ur"] small{font-family:var(--font-urdu)}
+
+/* question screens */
+.count{font-size:.9375rem;color:var(--muted);margin:0 0 var(--s2)}
+.bar{height:4px;background:var(--surface);border-radius:2px;margin-bottom:var(--s6);overflow:hidden}
+.bar span{display:block;height:100%;background:var(--green);width:0}
+.q h2{font-size:clamp(1.375rem,3.6vw,1.75rem);margin-bottom:var(--s2)}
+.hint{font-size:.9375rem;color:var(--muted);margin:0 0 var(--s4)}
+.hint:empty{display:none}
+.answer{margin-top:var(--s4)}
+.text-input,.text-area{width:100%;border:2px solid var(--ink);border-radius:var(--radius);background:#fff;padding:.55rem .7rem;font-size:1.0625rem;line-height:1.4}
+.text-area{min-height:9rem;resize:vertical}
+html[lang="ur"] .text-input,html[lang="ur"] .text-area{line-height:2}
+.text-input:focus-visible,.text-area:focus-visible{outline:3px solid var(--focus);outline-offset:0;box-shadow:inset 0 0 0 2px var(--ink)}
+[aria-invalid="true"]{border-color:var(--error)!important}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0}
+.options{display:grid;gap:var(--s2)}
+.opt{display:grid;grid-template-columns:auto 1fr;gap:var(--s3);align-items:start;border:1px solid var(--line);border-radius:var(--radius);padding:var(--s3) var(--s4);cursor:pointer}
+.opt:hover{border-color:var(--ink)}
+.opt:has(input:checked){border-color:var(--green);background:var(--green-tint)}
+.opt input{width:1.25rem;height:1.25rem;margin:.2rem 0 0;accent-color:var(--green)}
+html[lang="ur"] .opt input{margin-top:.65rem}
+.other-text{margin-top:var(--s2)}
+.field-error{color:var(--error);font-size:.9375rem;font-weight:600;margin:var(--s3) 0 0}
+.field-error:empty{display:none}
+
+.nav-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s4);margin-top:var(--s6)}
+.button{display:inline-block;font-weight:700;font-size:1.125rem;line-height:1.2;background:var(--green);color:#fff;border:0;border-radius:var(--radius);padding:.85rem 1.8rem;box-shadow:0 2px 0 var(--green-dark);cursor:pointer;text-decoration:none;text-align:center}
+.button:hover{background:var(--green-dark)}
+.button:active{transform:translateY(2px);box-shadow:none}
+.button:focus-visible{outline:3px solid var(--focus);outline-offset:0;background:var(--focus);color:var(--ink);box-shadow:0 2px 0 var(--ink)}
+.button[disabled]{opacity:.6;cursor:progress}
+html[lang="ur"] .button{line-height:1.9;padding-block:.45rem .75rem}
+.link-button{background:none;border:0;padding:0;color:var(--green);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;cursor:pointer;font-size:1rem}
+.link-button:hover{color:var(--green-dark);text-decoration-thickness:2px}
+.nav-row .button{margin-inline-start:auto}
+
+.form-error{background:var(--error-tint);border-inline-start:4px solid var(--error);padding:var(--s3) var(--s4);font-size:1rem;margin:var(--s5) 0 0}
+.form-error:empty{display:none}
+.done h1{font-size:clamp(1.75rem,5vw,2.25rem);margin-bottom:var(--s4)}
+.site-footer{border-top:1px solid var(--line);font-size:.875rem;color:var(--muted);padding-block:var(--s4)}
+.site-footer p{margin:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.sec-title{font-size:clamp(1.375rem,3.6vw,1.75rem);margin-bottom:var(--s5)}
+.qblock{margin-bottom:var(--s6)}
+.qblock>.qt{font-weight:700;font-size:1.0625rem;line-height:1.35;margin:0 0 var(--s2);display:block;padding:0}
+html[lang="ur"] .qblock>.qt{line-height:2}
+.qblock .hint{margin:0 0 var(--s3)}
+select.text-input{appearance:auto;padding-block:.6rem}
+.req{color:var(--error);font-weight:700}
+.page-err{margin-top:var(--s5)}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <p class="mark latin">apply.pk</p>
+    <button class="lang" id="lang" type="button" lang="ur" hidden>اردو</button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <div class="wrap">
+    <section class="choose" id="screenLang" aria-labelledby="langTitle">
+      <h1 id="langTitle">Choose your language</h1>
+      <p class="ur-line" lang="ur" dir="rtl">اپنی زبان چُنیں</p>
+      <p class="intro">A short technical questionnaire for university IT and admissions officers. It helps us plan how apply.pk connects with your admissions system. It takes about ten minutes, and "Don't know" is a fine answer.</p>
+      <p class="intro ur-line" lang="ur" dir="rtl">یونیورسٹیوں کے IT اور ایڈمیشن آفیسرز کے لیے ایک مختصر ٹیکنیکل سوالنامہ۔ اس سے ہمیں منصوبہ بنانے میں مدد ملتی ہے کہ apply.pk آپ کے ایڈمیشن سسٹم سے کیسے جڑے۔ تقریباً دس منٹ لگیں گے، اور "معلوم نہیں" بھی ایک ٹھیک جواب ہے۔</p>
+      <div class="choices">
+        <button class="choice latin" type="button" data-pick="en" lang="en">English<small>Continue in English</small></button>
+        <button class="choice" type="button" data-pick="ur" lang="ur" dir="rtl">اردو<small>اردو میں فارم بھریں</small></button>
+      </div>
+    </section>
+    <section class="q" id="screenQ" hidden>
+      <form id="qForm" novalidate>
+        <p class="count" id="count" aria-live="polite"></p>
+        <div class="bar" aria-hidden="true"><span id="barFill"></span></div>
+        <div id="qBody"></div>
+        <p class="form-error page-err" id="sendError" role="alert"></p>
+        <div class="nav-row">
+          <button class="link-button" type="button" id="back"></button>
+          <button class="button" type="submit" id="next"></button>
+        </div>
+      </form>
+    </section>
+    <section class="done" id="screenDone" hidden aria-labelledby="doneTitle">
+      <h1 id="doneTitle" tabindex="-1"></h1>
+      <p id="doneText"></p>
+      <button class="link-button" type="button" id="again"></button>
+    </section>
+  </div>
+</main>
+<footer class="site-footer"><div class="wrap"><p id="footNote">Answers are collected by the apply.pk team through Google Forms and used only to plan how apply.pk connects with university systems.</p></div></footer>
+<script>
+
+var OTHER_EN = "Other (please specify in the notes at the end)", OTHER_UR = "کوئی اور (آخر میں نوٹس میں لکھیں)";
+var DK_EN = "Don't know", DK_UR = "معلوم نہیں";
+function T(id,e,req,en,ur,hen,hur){return {k:"text",id:id,e:e,req:req,en:en,ur:ur,hen:hen,hur:hur};}
+function P(id,e,en,ur,hen,hur){return {k:"para",id:id,e:e,req:false,en:en,ur:ur,hen:hen,hur:hur};}
+function S(id,e,en,ur,o){return {k:"sel",id:id,e:e,req:true,en:en,ur:ur,o:o};}
+function C(id,e,en,ur,o){return {k:"chk",id:id,e:e,req:true,en:en,ur:ur,o:o,hen:"Tick all that apply.",hur:"جو سب لاگو ہوتے ہیں ان پر نشان لگائیں۔"};}
+var PAGES = [
+{t:["About you","آپ کے بارے میں"], q:[
+ T("uni","entry.1173091887",true,"University","یونیورسٹی"),
+ T("who","entry.710506396",true,"Your name and job title","آپ کا نام اور عہدہ"),
+ T("contact","entry.473637041",true,"Email or phone we can reach you on","ای میل یا فون نمبر جس پر ہم آپ سے رابطہ کر سکیں")]},
+{t:["1. Your system","1. آپ کا سسٹم"], q:[
+ S("q1","entry.1730787140","1. What runs your online admissions?","1. آپ کا آن لائن ایڈمیشن سسٹم کون چلاتا ہے؟",[
+  ["Built in-house by our IT team","ہماری اپنی IT ٹیم نے بنایا ہے"],
+  ["Vendor product (name it in the notes at the end)","کسی vendor کی پروڈکٹ ہے (آخر میں نوٹس میں نام لکھیں)"],
+  ["Module of our student information system (SIS) or ERP system","ہمارے سٹوڈنٹ انفارمیشن سسٹم (SIS) یا ERP کا حصہ ہے"],
+  ["Run by an outside testing body (e.g. NTS, ETEA, HEC/ETC)","کوئی بیرونی ٹیسٹنگ ادارہ چلاتا ہے (جیسے NTS، ETEA، HEC/ETC)"],
+  ["No online system; paper or emailed forms","آن لائن سسٹم نہیں ہے؛ کاغذی یا ای میل کے ذریعے فارم لیتے ہیں"]]),
+ C("q2a","entry.642660872","2a. Programming language or framework","2a. پروگرامنگ لینگویج یا فریم ورک کون سا ہے؟",[
+  ["PHP (plain)","PHP (سادہ)"],["PHP - Laravel","PHP - Laravel"],["PHP - CodeIgniter or Yii","PHP - CodeIgniter یا Yii"],
+  ["ASP.NET (WebForms or MVC)","ASP.NET (WebForms یا MVC)"],[".NET Core",".NET Core"],["Java (Spring or JSP)","Java (Spring یا JSP)"],
+  ["Python (Django or Flask)","Python (Django یا Flask)"],["Node.js","Node.js"],
+  ["WordPress or another CMS (content management system)","WordPress یا کوئی اور CMS (کنٹینٹ مینجمنٹ سسٹم)"],
+  ["Low-code or form builder (e.g. Google Forms, Zoho)","لو کوڈ یا فارم بلڈر (جیسے Google Forms، Zoho)"]]),
+ C("q2b","entry.2012404934","2b. Database","2b. ڈیٹا بیس کون سا ہے؟",[
+  ["MySQL or MariaDB","MySQL یا MariaDB"],["Microsoft SQL Server","Microsoft SQL Server"],["Oracle","Oracle"],["PostgreSQL","PostgreSQL"],
+  ["MongoDB","MongoDB"],["Spreadsheet or Access","اسپریڈ شیٹ یا Access"]]),
+ S("q2c","entry.688496963","2c. Web server","2c. ویب سرور کون سا ہے؟",[
+  ["Apache","Apache"],["Nginx","Nginx"],["IIS (Microsoft web server)","IIS (Microsoft کا ویب سرور)"],["Tomcat","Tomcat"],
+  ["Hosted by the vendor, so we don't know","vendor کے پاس ہوسٹ ہے، اس لیے ہمیں معلوم نہیں"]]),
+ S("q3a","entry.1312308671","3a. Where is it hosted?","3a. یہ سسٹم کہاں ہوسٹ ہے؟",[
+  ["Servers on campus","کیمپس میں ہمارے اپنے سرورز پر"],
+  ["Local data centre (e.g. NTC, PTCL, a provincial IT board)","مقامی ڈیٹا سینٹر میں (جیسے NTC، PTCL، صوبائی IT بورڈ)"],
+  ["Cloud (AWS, Azure, Google Cloud)","کلاؤڈ پر (AWS، Azure، Google Cloud)"],
+  ["Hosted by the vendor","vendor کے پاس"],["Shared web hosting","شیئرڈ ویب ہوسٹنگ پر"]]),
+ S("q3b","entry.1025772850","3b. Who maintains it?","3b. اس کی دیکھ بھال کون کرتا ہے؟",[
+  ["Our IT team","ہماری IT ٹیم"],["Vendor under contract","کنٹریکٹ پر vendor"],["Both","دونوں"],
+  ["An individual contractor or freelancer","کوئی انفرادی کنٹریکٹر یا فری لانسر"]]),
+ S("q4a","entry.1010612573","4a. Applications received per cycle","4a. ہر سائیکل میں کتنی ایپلیکیشنز آتی ہیں؟",[
+  ["Under 2,000","2,000 سے کم"],["2,000-10,000","2,000 سے 10,000"],["10,000-50,000","10,000 سے 50,000"],
+  ["50,000-100,000","50,000 سے 100,000"],["Over 100,000","100,000 سے زیادہ"]]),
+ S("q4b","entry.110212457","4b. How does your system cope with the busiest days before the deadline?","4b. ڈیڈ لائن سے پہلے سب سے مصروف دنوں میں آپ کا سسٹم کیسے چلتا ہے؟",[
+  ["No noticeable slowdown","کوئی خاص سست روی نہیں ہوتی"],["Slows down but stays up","سست ہو جاتا ہے لیکن چلتا رہتا ہے"],
+  ["Has gone down during deadlines","ڈیڈ لائن کے دنوں میں بند ہو چکا ہے"],["We extend deadlines because of load","لوڈ کی وجہ سے ہمیں ڈیڈ لائن بڑھانی پڑتی ہے"]])]},
+{t:["2. Taking in applications from apply.pk","2. apply.pk سے ایپلیکیشنز لینا"], q:[
+ (function(){var q=C("q5","entry.1335571340","5. Which ways could your system take applications from apply.pk?","5. آپ کا سسٹم apply.pk سے ایپلیکیشنز کن طریقوں سے لے سکتا ہے؟",[
+  ["(a) apply.pk sends each application to a link (endpoint) on our side","(a) apply.pk ہر ایپلیکیشن ہمارے سسٹم کے ایک لنک (endpoint) پر بھیج دے"],
+  ["(b) We pull new applications from apply.pk","(b) ہم apply.pk سے نئی ایپلیکیشنز خود اٹھا لیں"],
+  ["(c) A daily file (CSV or Excel plus documents)","(c) روزانہ ایک فائل (CSV یا Excel، ساتھ ڈاکیومنٹس)"],
+  ["(d) Our staff log in to an apply.pk staff screen","(d) ہمارا سٹاف apply.pk کی سٹاف سکرین پر لاگ اِن کرے"]]);
+  q.hen="Tick every way that would work. Say which you prefer in the notes at the end.";
+  q.hur="جو طریقے چل سکتے ہیں سب پر نشان لگائیں، اور جو آپ کو پسند ہو وہ آخر میں نوٹس میں لکھ دیں۔";return q;})(),
+ S("q6a","entry.1691015404","6a. Do you have an API that accepts applications from outside?","6a. کیا آپ کے پاس ایسا API ہے جو باہر سے ایپلیکیشنز لے سکے؟",[
+  ["Yes, documented","ہاں، اور اس کی ڈاکیومنٹیشن موجود ہے"],["Yes, but not documented","ہاں، لیکن ڈاکیومنٹیشن نہیں ہے"],
+  ["Internal only, but could be opened","صرف اندر کے لیے ہے، لیکن باہر کھولا جا سکتا ہے"],
+  ["No, but we could build one","نہیں، لیکن ہم بنا سکتے ہیں"],["No, and we can't build one","نہیں، اور ہم بنا بھی نہیں سکتے"]]),
+ S("q6b","entry.1078541875","6b. If yes, what type of API?","6b. اگر ہاں، تو API کس قسم کا ہے؟",[
+  ["REST (JSON)","REST (JSON)"],["REST (XML)","REST (XML)"],["SOAP","SOAP"],["GraphQL","GraphQL"],
+  ["Database view or direct connection","ڈیٹا بیس ویو یا ڈائریکٹ کنکشن"],["Not applicable","لاگو نہیں ہوتا"]]),
+ S("q7","entry.1811642935","7. Can you share your field list (the data your application form collects)?","7. کیا آپ اپنی field list (آپ کا ایپلیکیشن فارم جو ڈیٹا لیتا ہے) شیئر کر سکتے ہیں؟",[
+  ["Yes, as documentation","ہاں، ڈاکیومنٹیشن کی شکل میں"],["Yes, as a sample record or export","ہاں، سیمپل ریکارڈ یا ایکسپورٹ کی شکل میں"],
+  ["Yes, as screenshots of the form","ہاں، فارم کے سکرین شاٹس کی شکل میں"],["Only after approval","صرف منظوری کے بعد"],["No","نہیں"]]),
+ C("q8a","entry.2143184648","8a. Document formats you accept","8a. آپ کون سے ڈاکیومنٹ فارمیٹ قبول کرتے ہیں؟",[
+  ["PDF","PDF"],["JPG/JPEG","JPG/JPEG"],["PNG","PNG"],["Word (DOC/DOCX)","Word (DOC/DOCX)"]]),
+ S("q8b","entry.659972356","8b. Size limit per file","8b. ہر فائل کی سائز لمٹ کیا ہے؟",[
+  ["Under 200 KB","200 KB سے کم"],["200-500 KB","200 سے 500 KB"],["500 KB-1 MB","500 KB سے 1 MB"],["1-5 MB","1 سے 5 MB"],
+  ["Over 5 MB","5 MB سے زیادہ"],["No limit","کوئی لمٹ نہیں"]]),
+ S("q8c","entry.665810498","8c. How should documents arrive?","8c. ڈاکیومنٹس کیسے آنے چاہئیں؟",[
+  ["Inside the application data (base64-encoded)","ایپلیکیشن ڈیٹا کے اندر ہی (base64 میں)"],["As separate file uploads","الگ الگ فائل اپ لوڈ کی شکل میں"],
+  ["As secure download links","محفوظ ڈاؤن لوڈ لنکس کی شکل میں"],["As one zip file per applicant","ہر امیدوار کی ایک zip فائل کی شکل میں"]]),
+ S("q9","entry.1304354318","9. Does each applicant need an account on your portal?","9. کیا ہر امیدوار کو آپ کے پورٹل پر اکاؤنٹ بنانا ضروری ہے؟",[
+  ["No, the apply.pk application is enough","نہیں، apply.pk کی ایپلیکیشن کافی ہے"],
+  ["Yes, but we could create it automatically from apply.pk data","ہاں، لیکن ہم apply.pk کے ڈیٹا سے خودکار طور پر بنا سکتے ہیں"],
+  ["Yes, and the student must create it themselves","ہاں، اور طالب علم کو خود بنانا ہوگا"],["Not sure","یقین نہیں"]]),
+ S("q10a","entry.90694548","10a. Can you send applicant status back to apply.pk?","10a. کیا آپ امیدوار کا سٹیٹس واپس apply.pk کو بھیج سکتے ہیں؟",[
+  ["Yes, automatically","ہاں، خودکار طور پر"],["Yes, by file upload","ہاں، فائل اپ لوڈ کے ذریعے"],
+  ["Yes, but staff would enter it by hand on apply.pk","ہاں، لیکن سٹاف کو apply.pk پر ہاتھ سے لکھنا پڑے گا"],["No","نہیں"]]),
+ S("q10b","entry.1538026172","10b. If yes, how?","10b. اگر ہاں، تو کیسے؟",[
+  ["We send a message to apply.pk when the status changes (webhook)","سٹیٹس بدلنے پر ہم apply.pk کو پیغام بھیجیں (webhook)"],
+  ["apply.pk checks our system for updates (polling)","apply.pk ہمارے سسٹم سے خود چیک کرے (polling)"],
+  ["Daily file","روزانہ فائل"],["Not applicable","لاگو نہیں ہوتا"]]),
+ C("q10c","entry.245705840","10c. Which statuses can you share?","10c. آپ کون سے سٹیٹس شیئر کر سکتے ہیں؟",[
+  ["Received","ایپلیکیشن موصول ہوئی"],["Fee paid","فیس ادا ہو گئی"],["Documents complete","ڈاکیومنٹس مکمل ہیں"],["Test slip issued","ٹیسٹ سلپ جاری ہو گئی"],
+  ["Test result","ٹیسٹ کا نتیجہ"],["Shortlisted or interview","شارٹ لسٹ یا انٹرویو"],["Offered (merit list)","آفر ہو گئی (میرٹ لسٹ)"],
+  ["Rejected or waitlisted","مسترد یا ویٹنگ لسٹ"],["Admission confirmed","ایڈمیشن کنفرم"]])]},
+{t:["3. Entry tests","3. انٹری ٹیسٹ"], q:[
+ S("q11a","entry.1518463056","11a. Your entry test","11a. آپ کا انٹری ٹیسٹ کیا ہے؟",[
+  ["We run our own test","ہم اپنا ٹیسٹ خود لیتے ہیں"],["We use NTS","ہم NTS استعمال کرتے ہیں"],["We use ETEA","ہم ETEA استعمال کرتے ہیں"],
+  ["We use HEC/ETC (HAT or USAT)","ہم HEC/ETC (HAT یا USAT) استعمال کرتے ہیں"],
+  ["We use MDCAT/ECAT or another provincial test","ہم MDCAT/ECAT یا کوئی صوبائی ٹیسٹ استعمال کرتے ہیں"],
+  ["We accept a test chosen by the student (e.g. SAT, NAT)","ہم طالب علم کا چُنا ہوا ٹیسٹ مانتے ہیں (جیسے SAT، NAT)"],
+  ["No entry test","کوئی انٹری ٹیسٹ نہیں"]]),
+ S("q11b","entry.1376192963","11b. Test format","11b. ٹیسٹ کا طریقہ",[
+  ["On paper","کاغذ پر"],["Computer-based at our centres","ہمارے سینٹرز میں کمپیوٹر پر"],["Online from home","گھر سے آن لائن"],["Not applicable","لاگو نہیں ہوتا"]]),
+ S("q11c","entry.1770950558","11c. How are roll number slips issued?","11c. رول نمبر سلپ کیسے جاری ہوتی ہے؟",[
+  ["Generated in our portal","ہمارے پورٹل سے بنتی ہے"],["Emailed","ای میل کے ذریعے"],["SMS","SMS کے ذریعے"],["Collected in person","خود آ کر لینی پڑتی ہے"],
+  ["By the testing body","ٹیسٹنگ ادارہ جاری کرتا ہے"],["Not applicable","لاگو نہیں ہوتا"]]),
+ S("q12","entry.1562958770","12. Could you take test registrations from apply.pk?","12. کیا آپ apply.pk سے ٹیسٹ رجسٹریشن لے سکتے ہیں؟",[
+  ["Yes, through an API","ہاں، API کے ذریعے"],["Yes, by file","ہاں، فائل کے ذریعے"],["Only through our own portal","صرف ہمارے اپنے پورٹل سے"],["No","نہیں"]])]},
+{t:["4. Fees","4. فیس"], q:[
+ S("q13a","entry.1446780974","13a. How do you issue the fee voucher?","13a. آپ فیس واؤچر کیسے جاری کرتے ہیں؟",[
+  ["Our portal generates a unique challan or consumer number per applicant","ہمارا پورٹل ہر امیدوار کے لیے الگ چالان یا کنزیومر نمبر بناتا ہے"],
+  ["One fixed bank account or challan for everyone","سب کے لیے ایک ہی بینک اکاؤنٹ یا چالان"],
+  ["Through a bank's voucher system (name the bank in the notes at the end)","کسی بینک کے واؤچر سسٹم سے (آخر میں نوٹس میں بینک کا نام لکھیں)"],
+  ["Through an online payment service such as HABALL or PayPro","کسی آن لائن پیمنٹ سروس سے، جیسے HABALL یا PayPro"]]),
+ C("q13b","entry.535709097","13b. Payment channels you accept","13b. آپ کن ذرائع سے پیمنٹ لیتے ہیں؟",[
+  ["Bank branch","بینک برانچ"],["1Bill (1LINK)","1Bill (1LINK)"],["Kuickpay","Kuickpay"],["Bank app or internet banking","بینک ایپ یا انٹرنیٹ بینکنگ"],
+  ["JazzCash","JazzCash"],["Easypaisa","Easypaisa"],["Card payment page","کارڈ پیمنٹ پیج"],["Raast","Raast"],
+  ["PSID / ePay (government payment slip)","PSID / ePay (سرکاری پیمنٹ سلپ)"],["Bank draft or pay order","بینک ڈرافٹ یا پے آرڈر"]]),
+ S("q14","entry.470141714","14. Could apply.pk request a voucher from your system?","14. کیا apply.pk آپ کے سسٹم سے واؤچر منگوا سکتا ہے؟",[
+  ["Yes, our system has an API for this","ہاں، ہمارے سسٹم میں اس کے لیے API ہے"],["Yes, if we build it","ہاں، اگر ہم بنا لیں"],
+  ["We could share a fixed consumer-number pattern instead","اس کی جگہ ہم کنزیومر نمبر کا ایک مقررہ پیٹرن دے سکتے ہیں"],
+  ["No, students must get it from our portal","نہیں، طالب علم کو ہمارے پورٹل سے ہی لینا ہوگا"]]),
+ S("q15","entry.556807706","15. How is payment confirmed?","15. پیمنٹ کی تصدیق کیسے ہوتی ہے؟",[
+  ["Automatically from the bank or 1Bill/Kuickpay","بینک یا 1Bill/Kuickpay سے خودکار طور پر"],
+  ["Student uploads a photo of the paid challan","طالب علم ادا شدہ چالان کی تصویر اپ لوڈ کرتا ہے"],
+  ["Staff check bank statements by hand","سٹاف بینک سٹیٹمنٹ ہاتھ سے چیک کرتا ہے"],
+  ["Student brings or posts the receipt","طالب علم رسید خود لاتا ہے یا ڈاک سے بھیجتا ہے"]])]},
+{t:["5. Security","5. سیکیورٹی"], q:[
+ C("q16","entry.1007340641","16. What do you need for outside connections?","16. باہر سے کنکشن کے لیے آپ کو کیا چاہیے؟",[
+  ["API key","API key"],["OAuth 2.0","OAuth 2.0"],["Signed requests (HMAC)","Signed requests (HMAC)"],["IP allow-list","IP allow-list"],["VPN","VPN"],
+  ["Mutual TLS (both sides present certificates)","Mutual TLS (دونوں طرف سے سرٹیفکیٹ)"],["Nothing set yet","ابھی کچھ طے نہیں"]]),
+ S("q17","entry.1730085714","17. Do you have a test (staging) environment?","17. کیا آپ کے پاس ٹیسٹ (staging) ماحول ہے؟",[
+  ["Yes, separate staging","ہاں، الگ staging ہے"],["Can set one up","ہم بنا سکتے ہیں"],["Live system only","صرف لائیو سسٹم ہے"]]),
+ S("q18a","entry.1621821464","18a. Data storage rules","18a. ڈیٹا کہاں رکھنے کے اصول ہیں؟",[
+  ["Data must stay in Pakistan","ڈیٹا پاکستان میں ہی رہنا چاہیے"],["Must stay on our own servers","ہمارے اپنے سرورز پر ہی رہنا چاہیے"],
+  ["HEC or provincial rules apply","HEC یا صوبائی اصول لاگو ہوتے ہیں"],["No written rules","کوئی تحریری اصول نہیں"]]),
+ S("q18b","entry.1069028326","18b. How long do you keep applicant data?","18b. آپ امیدواروں کا ڈیٹا کتنی دیر رکھتے ہیں؟",[
+  ["One admissions cycle","ایک ایڈمیشن سائیکل"],["1-3 years","1 سے 3 سال"],["3-5 years","3 سے 5 سال"],["Over 5 years","5 سال سے زیادہ"],["No set period","کوئی مقررہ مدت نہیں"]]),
+ S("q19a","entry.361897721","19a. When was the portal last security-audited?","19a. پورٹل کا آخری سیکیورٹی آڈٹ کب ہوا تھا؟",[
+  ["In the last 12 months","پچھلے 12 مہینوں میں"],["1-3 years ago","1 سے 3 سال پہلے"],["Never","کبھی نہیں ہوا"]]),
+ S("q19b","entry.1835125265","19b. Who handles security problems?","19b. سیکیورٹی کے مسائل کون دیکھتا ہے؟",[
+  ["Our IT team","ہماری IT ٹیم"],["A dedicated security person or team","الگ سیکیورٹی کا فرد یا ٹیم"],["The vendor","vendor"],["No named contact","کوئی مقرر شخص نہیں"]])]},
+{t:["6. Practicalities","6. عملی باتیں"], q:[
+ C("q20","entry.244239736","20. Who signs off a connection like this?","20. ایسے کنکشن کی منظوری کون دیتا ہے؟",[
+  ["Director IT","ڈائریکٹر IT"],["Registrar","رجسٹرار"],["Director Admissions","ڈائریکٹر ایڈمیشنز"],["Vice Chancellor","وائس چانسلر"],
+  ["Syndicate or Board of Governors","سنڈیکیٹ یا بورڈ آف گورنرز"],["The vendor","vendor"]]),
+ S("q21a","entry.887428547","21a. When does your next admissions cycle open?","21a. آپ کا اگلا ایڈمیشن سائیکل کب کھلتا ہے؟",[
+  ["Jan-Mar 2027","جنوری سے مارچ 2027"],["Apr-Jun 2027","اپریل سے جون 2027"],["Jul-Sep 2027","جولائی سے ستمبر 2027"],["Oct-Dec 2027","اکتوبر سے دسمبر 2027"]]),
+ S("q21b","entry.1071750094","21b. When could you test with us?","21b. آپ ہمارے ساتھ ٹیسٹ کب کر سکتے ہیں؟",[
+  ["Within a month","ایک مہینے کے اندر"],["1-3 months","1 سے 3 مہینے میں"],["3-6 months","3 سے 6 مہینے میں"],["After our current cycle","موجودہ سائیکل کے بعد"]]),
+ S("q22","entry.1949106392","22. Planned system changes","22. سسٹم میں کوئی تبدیلی طے ہے؟",[
+  ["None","کوئی نہیں"],["Upgrade of the current system","موجودہ سسٹم کی اپ گریڈ"],["Moving to a new vendor or SIS","نئے vendor یا SIS پر منتقل ہونا"],
+  ["Moving to the cloud","کلاؤڈ پر منتقل ہونا"],["Under discussion","زیرِ غور ہے"]])]},
+{t:["Notes","نوٹس"], q:[
+ P("notes","entry.1326455076","Anything to add?","کچھ اور بتانا چاہیں گے؟",
+  "Name your vendor or bank, say which option in question 5 you prefer, explain any \"Other\" answers, or paste a link to your API documentation, sample record or sample fee voucher.",
+  "اپنے vendor یا بینک کا نام لکھیں، سوال 5 میں اپنا پسندیدہ طریقہ بتائیں، \"کوئی اور\" والے جوابات کی وضاحت کریں، یا API ڈاکیومنٹیشن، سیمپل ریکارڈ یا سیمپل فیس واؤچر کا لنک دیں۔")]}
+];
+
+
+(function(){
+  var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSccg7tUGVZNwRylKh3le_Ef4ID6MwJcfP-JhYHKYJ_nCS3TWA/formResponse";
+  var DRAFT_KEY = "applypk_tech_questionnaire_v1";
+  var T_ = {
+    en:{ of:"Section {n} of {t}", next:"Next", back:"Back", send:"Send my answers", sending:"Sending…", choose:"Choose…", optional:"Optional.",
+         req:"Answer this question to continue.", reqSome:"Choose at least one answer to continue.", pageErr:"Some questions need an answer. They are marked in red above.",
+         sendFail:"Your answers didn't send. Check your internet connection, then try again. Nothing you wrote has been lost.",
+         doneTitle:"Thank you. Your answers have been sent.", doneText:"They go straight to the apply.pk team, who will be in touch about the next steps.",
+         again:"Fill it in again for another university",
+         foot:"Answers are collected by the apply.pk team through Google Forms and used only to plan how apply.pk connects with university systems.", lang:"اردو" },
+    ur:{ of:"سیکشن {n} / {t}", next:"Next", back:"Back", send:"جواب بھیجیں", sending:"بھیج رہے ہیں…", choose:"چُنیں…", optional:"اس کا جواب دینا ضروری نہیں۔",
+         req:"آگے جانے کے لیے اس کا جواب دیں۔", reqSome:"آگے جانے کے لیے کم از کم ایک جواب چنیں۔", pageErr:"کچھ سوالوں کے جواب ضروری ہیں۔ وہ اوپر سرخ رنگ میں نشان زد ہیں۔",
+         sendFail:"جواب نہیں جا سکے۔ اپنا انٹرنیٹ چیک کر کے دوبارہ کوشش کریں، آپ کے لکھے ہوئے جواب محفوظ ہیں۔",
+         doneTitle:"شکریہ! آپ کے جواب ہمیں مل گئے ہیں۔", doneText:"یہ سیدھے apply.pk کی ٹیم کے پاس جاتے ہیں، جو اگلے مراحل کے لیے آپ سے رابطہ کرے گی۔",
+         again:"کسی اور یونیورسٹی کے لیے دوبارہ بھریں",
+         foot:"یہ جواب apply.pk کی ٹیم Google Forms کے ذریعے جمع کرتی ہے، اور انہیں صرف یہ منصوبہ بنانے کے لیے استعمال کیا جائے گا کہ apply.pk یونیورسٹیوں کے سسٹمز سے کیسے جڑے۔", lang:"English" }
+  };
+  var $ = function(id){ return document.getElementById(id); };
+  var root = document.documentElement;
+  var state = { lang:null, step:0, a:{} };
+  function L(){ return state.lang === "ur" ? "ur" : "en"; }
+  function t(k){ return T_[L()][k]; }
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function save(){ try { localStorage.setItem(DRAFT_KEY, JSON.stringify(state)); } catch(e){} }
+  function load(){ try { var s = JSON.parse(localStorage.getItem(DRAFT_KEY)); if (s && s.a) state = s; } catch(e){} }
+  function clear(){ try { localStorage.removeItem(DRAFT_KEY); } catch(e){} }
+  function opts(q){ return q.o.concat([[OTHER_EN, OTHER_UR],[DK_EN, DK_UR]]); }
+  function tt(x){ var m = /^(\d+[a-c]?\.)\s+(.*)$/.exec(x); return m ? '<bdi dir="ltr">' + esc(m[1]) + '</bdi> ' + esc(m[2]) : esc(x); }
+  function lab(pair){ return L() === "ur" ? pair[1] : pair[0]; }
+
+  function setLang(l){
+    state.lang = l; root.lang = l; root.dir = l === "ur" ? "rtl" : "ltr";
+    var b = $("lang"); b.hidden = false; b.textContent = t("lang"); b.setAttribute("lang", l === "ur" ? "en" : "ur");
+    $("footNote").textContent = t("foot"); save();
+  }
+  function show(id){ ["screenLang","screenQ","screenDone"].forEach(function(s){ $(s).hidden = s !== id; }); }
+
+  function collect(){ /* read the visible page into state */
+    PAGES[state.step].q.forEach(function(q){
+      var box = $("b_" + q.id); if (!box) return;
+      if (q.k === "chk") state.a[q.id] = Array.prototype.map.call(box.querySelectorAll("input:checked"), function(x){ return x.value; });
+      else state.a[q.id] = box.querySelector("select,input,textarea").value;
+    });
+    save();
+  }
+
+  function render(focus){
+    var p = PAGES[state.step], n = state.step + 1, total = PAGES.length, l = L(), h = "";
+    $("count").textContent = t("of").replace("{n}", n).replace("{t}", total);
+    $("barFill").style.width = (n / total * 100) + "%";
+    h += '<h2 class="sec-title" id="secTitle" tabindex="-1">' + esc(p.t[l === "ur" ? 1 : 0]) + '</h2>';
+    p.q.forEach(function(q){
+      var title = l === "ur" ? q.ur : q.en, hint = (l === "ur" ? q.hur : q.hen) || "", v = state.a[q.id];
+      var req = q.req ? ' <span class="req" aria-hidden="true">*</span>' : "";
+      h += '<div class="qblock" id="b_' + q.id + '">';
+      if (q.k === "chk") {
+        h += '<fieldset aria-describedby="e_' + q.id + '"><legend class="qt">' + tt(title) + req + '</legend>';
+        if (hint) h += '<p class="hint">' + esc(hint) + '</p>';
+        h += '<div class="options">';
+        opts(q).forEach(function(o){
+          var on = v && v.indexOf(o[0]) > -1 ? " checked" : "";
+          h += '<label class="opt"><input type="checkbox" value="' + esc(o[0]) + '"' + on + '><span>' + esc(lab(o)) + '</span></label>';
+        });
+        h += '</div></fieldset>';
+      } else {
+        h += '<label class="qt" for="f_' + q.id + '">' + tt(title) + req + '</label>';
+        if (hint) h += '<p class="hint">' + esc(hint) + '</p>';
+        if (q.k === "sel") {
+          h += '<select class="text-input" id="f_' + q.id + '" aria-describedby="e_' + q.id + '"><option value="">' + esc(t("choose")) + '</option>';
+          opts(q).forEach(function(o){ h += '<option value="' + esc(o[0]) + '"' + (v === o[0] ? " selected" : "") + '>' + esc(lab(o)) + '</option>'; });
+          h += '</select>';
+        } else if (q.k === "para") h += '<textarea class="text-area" id="f_' + q.id + '" dir="auto">' + esc(v || "") + '</textarea>';
+        else h += '<input class="text-input" id="f_' + q.id + '" type="text" dir="auto" autocomplete="off" value="' + esc(v || "") + '" aria-describedby="e_' + q.id + '">';
+      }
+      h += '<p class="field-error" id="e_' + q.id + '" role="alert"></p></div>';
+    });
+    $("qBody").innerHTML = h;
+    $("back").textContent = t("back"); $("back").hidden = state.step === 0;
+    $("next").textContent = n === total ? t("send") : t("next"); $("next").disabled = false;
+    ["back","next"].forEach(function(id){ $(id).classList.toggle("latin", /^[A-Za-z]/.test($(id).textContent)); });
+    $("sendError").textContent = "";
+    $("qBody").addEventListener("change", collect); $("qBody").addEventListener("input", collect);
+    if (focus) { window.scrollTo(0, 0); $("secTitle").focus({ preventScroll:true }); }
+  }
+
+  function validate(){
+    collect(); var first = null;
+    PAGES[state.step].q.forEach(function(q){
+      var v = state.a[q.id], bad = false, msg = t("req");
+      if (q.req) {
+        if (q.k === "chk") { bad = !v || !v.length; msg = t("reqSome"); }
+        else bad = !(v || "").trim();
+      }
+      $("e_" + q.id).textContent = bad ? msg : "";
+      var f = $("f_" + q.id); if (f) { if (bad) f.setAttribute("aria-invalid","true"); else f.removeAttribute("aria-invalid"); }
+      if (bad && !first) first = $("b_" + q.id);
+    });
+    if (first) { $("sendError").textContent = t("pageErr"); first.scrollIntoView({ block:"center" }); var i = first.querySelector("select,input,textarea"); if (i) i.focus({ preventScroll:true }); return false; }
+    $("sendError").textContent = ""; return true;
+  }
+
+  function send(){
+    var body = new URLSearchParams();
+    PAGES.forEach(function(p){ p.q.forEach(function(q){
+      var v = state.a[q.id];
+      if (q.k === "chk") (v || []).forEach(function(x){ body.append(q.e, x); });
+      else if (v && v.trim()) body.append(q.e, v.trim());
+    }); });
+    body.append("pageHistory", PAGES.map(function(_, i){ return i; }).join(","));
+    body.append("fvv", "1");
+    $("next").disabled = true; $("next").textContent = t("sending"); $("sendError").textContent = "";
+    fetch(FORM_URL, { method:"POST", mode:"no-cors", body:body }).then(function(){
+      clear(); show("screenDone");
+      $("doneTitle").textContent = t("doneTitle"); $("doneText").textContent = t("doneText"); $("again").textContent = t("again");
+      window.scrollTo(0, 0); $("doneTitle").focus();
+    }).catch(function(){ $("next").disabled = false; $("next").textContent = t("send"); $("sendError").textContent = t("sendFail"); });
+  }
+
+  $("qForm").addEventListener("submit", function(e){
+    e.preventDefault(); if (!validate()) return;
+    if (state.step < PAGES.length - 1) { state.step++; save(); render(true); } else send();
+  });
+  $("back").addEventListener("click", function(){ collect(); if (state.step > 0) { state.step--; save(); render(true); } });
+  $("lang").addEventListener("click", function(){
+    if (!$("screenQ").hidden) collect();
+    setLang(L() === "ur" ? "en" : "ur");
+    if (!$("screenQ").hidden) render(false);
+    if (!$("screenDone").hidden) { $("doneTitle").textContent = t("doneTitle"); $("doneText").textContent = t("doneText"); $("again").textContent = t("again"); }
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pick]"), function(b){
+    b.addEventListener("click", function(){ setLang(b.getAttribute("data-pick")); show("screenQ"); render(true); });
+  });
+  $("again").addEventListener("click", function(){ var l = state.lang; state = { lang:l, step:0, a:{} }; setLang(l); show("screenQ"); render(true); });
+  load(); if (state.lang) { setLang(state.lang); show("screenQ"); render(false); }
+})();
+
+</script>
+</body>
+</html>
